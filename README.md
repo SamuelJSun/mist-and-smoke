@@ -39,4 +39,4 @@
 ---
 
 <p align="center"><img src="assets/editor.jpg" alt="赛博编辑部" width="52"></p>
-<p align="center">赛博编辑部　·　<a href="https://samueljsun.github.io/copper-observer/">铜业观察</a>　·　<a href="GUIDE.md">编务与更新指南</a></p>
+<p align="center">赛博编辑部　·　<a href="https://samueljsun.github.io/copper-observer/">铜业观察</a></p>

@@ -1,4 +1,3 @@
-// 文字与邮箱由 site.json 生成。复制失败时选中地址，仍可手动复制。
 (() => {
   const button = document.getElementById('copy-email');
   const email = document.getElementById('email');
