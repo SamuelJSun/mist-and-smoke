@@ -30,28 +30,33 @@
  <div class="titlebox">
   <div class="edition"><em lang="en">Nº @@number@@</em><span>·</span>@@label@@</div>
   <h1><img alt="Mist &amp; Smoke" src="@@root@@assets/mark.svg"></h1>
-  <p class="intro">@@intro@@</p>
+  @@introblock@@
   <button class="action openBook" data-do="open"><svg class="icon"><use href="#bookIcon"/></svg>@@read@@</button>
  </div>
  <footer class="endbar">
   <div class="meta"><div class="metaLabel">独立现代诗刊</div><i></i><div>永久免费<span class="shorten">阅读</span></div></div>
-  <a class="pdf" href="@@base@@mist-@@id@@.pdf" download="薄雾与轻烟_@@id@@.pdf"><svg class="icon"><use href="#downIcon"/></svg>下载@@qty@@ PDF</a>
+  <div class="footer-links">
+   <a class="support" href="@@root@@support.html">支持办刊</a>
+   <a class="pdf" href="@@base@@mist-@@id@@.pdf" download="薄雾与轻烟_@@id@@.pdf"><svg class="icon"><use href="#downIcon"/></svg>下载@@qty@@ PDF</a>
+  </div>
  </footer>
 </main>
 <dialog class="panel" id="panel" aria-labelledby="heading">
  <button class="close" data-do="close" aria-label="关闭"><svg class="icon cross"><use href="#xIcon"/></svg></button>
  <div class="small">Mist &amp; Smoke</div>
  <h2 id="heading">薄雾与轻烟</h2>
- <div id="menu" hidden><nav class="mobnav" aria-label="站内菜单"><button data-do="contents">本期目录</button><a class="shelf-link" href="@@root@@archive/index.html">历期诗刊</a><button data-do="about">关于诗刊</button><button data-do="submit">投稿须知</button><button data-do="write">试排我的诗</button><a href="@@base@@mist-@@id@@.pdf" download="薄雾与轻烟_@@id@@.pdf">下载@@qty@@ PDF</a></nav></div>
+ <div id="menu" hidden><nav class="mobnav" aria-label="站内菜单"><button data-do="contents">本期目录</button><a class="shelf-link" href="@@root@@archive/index.html">历期诗刊</a><button data-do="about">关于诗刊</button><button data-do="submit">投稿须知</button><a href="@@root@@support.html">支持办刊</a><button data-do="write">试排我的诗</button><a href="@@base@@mist-@@id@@.pdf" download="薄雾与轻烟_@@id@@.pdf">下载@@qty@@ PDF</a></nav></div>
  <div id="about" hidden>
-  <p>《薄雾与轻烟》是一本独立的线上现代诗刊，永久免费发行。封面上，一条红船驶过山间，烟囱里飞出一群燕子。</p>
-  <p>我们在意一首诗怎样落在纸上。两个词隔了多远，一行在哪个字后停住，都希望原样交给读者。</p>
-  <div class="signature"><img src="@@root@@assets/editor.jpg" alt="">@@editor@@<span>独立编印</span></div>
-  <button class="action" data-do="open">@@read@@</button>
+  <p>《薄雾与轻烟》由@@editor@@编辑，刊登原创现代诗，永久免费发行。</p>
+  <button class="action" data-do="submit">投稿须知</button>
  </div>
  <div id="submit" hidden>
-  <div id="notice"></div>
-  <button class="action" data-do="write">试排我的诗</button>
+  <div class="contact">
+   <span>投稿邮箱</span>
+   <button type="button" id="copy-email" aria-live="polite" hidden>复制邮箱</button>
+   <a id="email" href="mailto:@@email@@">@@email@@</a>
+  </div>
+  <div id="notice">@@notice@@</div>
  </div>
 </dialog>
 <dialog class="full" id="reader" aria-label="@@issue@@">
@@ -79,9 +84,9 @@
  <div class="writer">
   <div>
    <h2 id="compose">试排我的诗</h2>
-   <p class="note">试排只在你的浏览器里进行，刷新后清空。<br>保存图片不会投稿。</p>
+   <p class="note">试排仅保存在当前页面，刷新后清空。<br>投稿请按<a href="#submit">投稿须知</a>发送邮件。</p>
    <div class="inputpair"><input id="poemTitle" placeholder="诗题" aria-label="诗题" autocomplete="off"><input id="author" placeholder="署名" aria-label="署名" autocomplete="off"></div>
-   <textarea id="poem" rows="7" placeholder="在这里写下或粘贴一首诗。" wrap="off" aria-label="诗歌正文" autocomplete="off" spellcheck="false"></textarea>
+   <textarea id="poem" rows="7" placeholder="诗歌正文" wrap="off" aria-label="诗歌正文" autocomplete="off" spellcheck="false"></textarea>
    <div class="flex variant" role="group" aria-label="版式"><button data-kind="0" aria-pressed="true">短诗</button><button data-kind="1" aria-pressed="false">单篇</button><button data-kind="2" aria-pressed="false">组诗</button></div>
    <div class="flex actions"><button id="save" class="action" data-do="save" disabled><svg class="icon"><use href="#downIcon"/></svg>保存诗页</button>
     <button data-do="clear" id="reset">清空</button></div>

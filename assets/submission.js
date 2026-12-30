@@ -1,7 +1,20 @@
-// 修改这一处即可同步全站。开放投稿前，填写确认过的公开投稿方式及日期。
-// 每个双引号内只写一段文字，两个段落之间用英文逗号隔开，勿在此存放私人信息。
-window.SUBMISSION = [
-  "试刊号尚未开放投稿。收稿方式和日期会在这里公布，试刊期间投稿、审稿均免费。",
-  "只收原创现代诗。题材、风格不限，不必写雾，也不必写轻烟。无需附履历，初审只读作品。请保留原有的分行、缩进与行内留白。",
-  "拟刊用的作品，我们会先和作者确认署名、排版及发布范围。封面摘句另征得作者同意。"
-];
+// 文字与邮箱由 site.json 生成。复制失败时选中地址，仍可手动复制。
+(() => {
+  const button = document.getElementById('copy-email');
+  const email = document.getElementById('email');
+  if (!button || !email) return;
+  let reset;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      button.textContent = '已复制';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) selection.selectAllChildren(email);
+      button.textContent = '请手动复制';
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => {button.textContent = '复制邮箱'}, 2600);
+  });
+})();

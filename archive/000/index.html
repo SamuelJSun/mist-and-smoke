@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>薄雾与轻烟 · Mist &amp; Smoke — 第〇期</title>
-<meta name="description" content="《薄雾与轻烟》第〇期。这本诗刊，还没有一首诗。">
+<meta name="description" content="《薄雾与轻烟》第〇期。">
 <meta name="theme-color" content="#fff0d5">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="../../assets/bird.webp" type="image/webp">
@@ -30,28 +30,35 @@
  <div class="titlebox">
   <div class="edition"><em lang="en">Nº 00</em><span>·</span>试刊号</div>
   <h1><img alt="Mist &amp; Smoke" src="../../assets/mark.svg"></h1>
-  <p class="intro">这本诗刊，还没有一首诗。</p>
+  
   <button class="action openBook" data-do="open"><svg class="icon"><use href="#bookIcon"/></svg>翻阅试刊</button>
  </div>
  <footer class="endbar">
   <div class="meta"><div class="metaLabel">独立现代诗刊</div><i></i><div>永久免费<span class="shorten">阅读</span></div></div>
-  <a class="pdf" href="./mist-000.pdf" download="薄雾与轻烟_000.pdf"><svg class="icon"><use href="#downIcon"/></svg>下载样刊 PDF</a>
+  <div class="footer-links">
+   <a class="support" href="../../support.html">支持办刊</a>
+   <a class="pdf" href="./mist-000.pdf" download="薄雾与轻烟_000.pdf"><svg class="icon"><use href="#downIcon"/></svg>下载样刊 PDF</a>
+  </div>
  </footer>
 </main>
 <dialog class="panel" id="panel" aria-labelledby="heading">
  <button class="close" data-do="close" aria-label="关闭"><svg class="icon cross"><use href="#xIcon"/></svg></button>
  <div class="small">Mist &amp; Smoke</div>
  <h2 id="heading">薄雾与轻烟</h2>
- <div id="menu" hidden><nav class="mobnav" aria-label="站内菜单"><button data-do="contents">本期目录</button><a class="shelf-link" href="../../archive/index.html">历期诗刊</a><button data-do="about">关于诗刊</button><button data-do="submit">投稿须知</button><button data-do="write">试排我的诗</button><a href="./mist-000.pdf" download="薄雾与轻烟_000.pdf">下载样刊 PDF</a></nav></div>
+ <div id="menu" hidden><nav class="mobnav" aria-label="站内菜单"><button data-do="contents">本期目录</button><a class="shelf-link" href="../../archive/index.html">历期诗刊</a><button data-do="about">关于诗刊</button><button data-do="submit">投稿须知</button><a href="../../support.html">支持办刊</a><button data-do="write">试排我的诗</button><a href="./mist-000.pdf" download="薄雾与轻烟_000.pdf">下载样刊 PDF</a></nav></div>
  <div id="about" hidden>
-  <p>《薄雾与轻烟》是一本独立的线上现代诗刊，永久免费发行。封面上，一条红船驶过山间，烟囱里飞出一群燕子。</p>
-  <p>我们在意一首诗怎样落在纸上。两个词隔了多远，一行在哪个字后停住，都希望原样交给读者。</p>
-  <div class="signature"><img src="../../assets/editor.jpg" alt="">赛博编辑部<span>独立编印</span></div>
-  <button class="action" data-do="open">翻阅试刊</button>
+  <p>《薄雾与轻烟》由赛博编辑部编辑，刊登原创现代诗，永久免费发行。</p>
+  <button class="action" data-do="submit">投稿须知</button>
  </div>
  <div id="submit" hidden>
-  <div id="notice"></div>
-  <button class="action" data-do="write">试排我的诗</button>
+  <div class="contact">
+   <span>投稿邮箱</span>
+   <button type="button" id="copy-email" aria-live="polite" hidden>复制邮箱</button>
+   <a id="email" href="mailto:samuellevinsteinmath@gmail.com">samuellevinsteinmath@gmail.com</a>
+  </div>
+  <div id="notice"><p>只收原创现代诗，题材、风格不限。试刊期间投稿和审稿均免费。</p>
+<p>来稿请附署名，保留分行、缩进和空格。初审只看作品，无需简历。</p>
+<p>作品一经录用，我们会联系原作者，确认署名、排版和发布范围。封面摘句另征同意。</p></div>
  </div>
 </dialog>
 <dialog class="full" id="reader" aria-label="第〇期">
@@ -79,9 +86,9 @@
  <div class="writer">
   <div>
    <h2 id="compose">试排我的诗</h2>
-   <p class="note">试排只在你的浏览器里进行，刷新后清空。<br>保存图片不会投稿。</p>
+   <p class="note">试排仅保存在当前页面，刷新后清空。<br>投稿请按<a href="#submit">投稿须知</a>发送邮件。</p>
    <div class="inputpair"><input id="poemTitle" placeholder="诗题" aria-label="诗题" autocomplete="off"><input id="author" placeholder="署名" aria-label="署名" autocomplete="off"></div>
-   <textarea id="poem" rows="7" placeholder="在这里写下或粘贴一首诗。" wrap="off" aria-label="诗歌正文" autocomplete="off" spellcheck="false"></textarea>
+   <textarea id="poem" rows="7" placeholder="诗歌正文" wrap="off" aria-label="诗歌正文" autocomplete="off" spellcheck="false"></textarea>
    <div class="flex variant" role="group" aria-label="版式"><button data-kind="0" aria-pressed="true">短诗</button><button data-kind="1" aria-pressed="false">单篇</button><button data-kind="2" aria-pressed="false">组诗</button></div>
    <div class="flex actions"><button id="save" class="action" data-do="save" disabled><svg class="icon"><use href="#downIcon"/></svg>保存诗页</button>
     <button data-do="clear" id="reset">清空</button></div>
@@ -91,7 +98,7 @@
  </div>
 </dialog>
 <noscript><a href="./mist-000.pdf" class="static-pdf">在浏览器中查看本期 PDF</a></noscript>
-<script id="issue" type="application/json">{"pages":[{"name":"封面","description":"红船穿过薄雾，烟羽化成燕群。","src":"./p001.webp"},{"name":"目录","description":"飞燕掠过水面，点击篇目跳到相应诗页。","links":[3,4,5],"src":"./p002.webp"},{"name":"短诗","description":"空白短诗版面。","poem":{"kind":"短诗","title":"","author":"","text":""},"src":"./p003.webp"},{"name":"单篇","description":"空白单篇版面。","poem":{"kind":"单篇","title":"","author":"","text":""},"src":"./p004.webp"},{"name":"组诗","description":"空白组诗版面。","poem":{"kind":"组诗","title":"","author":"","text":""},"src":"./p005.webp"},{"name":"封底","description":"夜航的红船。现代诗刊，永久免费发行。","src":"./p006.webp"}]}</script>
+<script id="issue" type="application/json">{"pages":[{"name":"封面","description":"封面插图为红船和燕群。","src":"./p001.webp"},{"name":"目录","description":"选择篇目可跳到对应诗页。","links":[3,4,5],"src":"./p002.webp"},{"name":"短诗","description":"空白短诗版面。","poem":{"kind":"短诗","title":"","author":"","text":""},"src":"./p003.webp"},{"name":"单篇","description":"空白单篇版面。","poem":{"kind":"单篇","title":"","author":"","text":""},"src":"./p004.webp"},{"name":"组诗","description":"空白组诗版面。","poem":{"kind":"组诗","title":"","author":"","text":""},"src":"./p005.webp"},{"name":"封底","description":"现代诗刊，永久免费发行。","src":"./p006.webp"}]}</script>
 <script src="../../assets/submission.js"></script>
 <script src="../../assets/pier.js"></script>
 <script src="../../assets/reader.js"></script>

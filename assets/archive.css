@@ -36,3 +36,5 @@ article nav .action{min-height:44px;padding-inline:22px;font-size:.96rem}
  article h2{margin:14px 0 9px}
  .imprint{height:82px;font-size:13px}
 }
+.collection article .intro{font-size:clamp(16px,1.5vw,19px);letter-spacing:.09em;line-height:1.9;text-indent:0;max-width:100%;margin:0 0 19px}
+.imprint a{display:inline-flex;align-items:center;min-height:44px}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>支持办刊 · 薄雾与轻烟</title>
+  <link rel="icon" href="assets/bird.webp">
+  <link rel="stylesheet" href="assets/type.css">
+  <link rel="stylesheet" href="assets/journal.css">
+  <link rel="stylesheet" href="assets/archive.css">
+  <style>
+    .support-page{width:min(86%,750px);margin:auto;padding:clamp(36px,6vh,78px) 0;text-align:center}
+    .support-page h1{font-size:clamp(28px,3vw,38px);letter-spacing:.14em;text-indent:.14em}
+    .support-page p{line-height:1.95;font-size:1rem;margin:17px auto 0;letter-spacing:.04em;text-wrap:balance}
+    .codes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px);margin:clamp(27px,4vh,54px) auto 0}
+    figure{margin:0}
+    figcaption{font-size:19px;letter-spacing:.1em;line-height:30px;margin-bottom:13px}
+    figcaption[lang=en]{font:23px/30px Georgia,serif;letter-spacing:.04em}
+    .qr{display:grid;place-items:center;margin:auto;width:min(100%,256px);aspect-ratio:1;cursor:zoom-in}
+    .qr img{display:block;width:100%;height:auto;max-height:100%;object-fit:contain}
+    .options{display:flex;justify-content:center;gap:1.5em;font-size:14px}
+    .options a{padding:15px 0;text-underline-offset:.4em;text-decoration:underline;text-decoration-color:#203a4866}
+    .options a:hover{text-decoration-color:currentColor}
+    @media(max-width:620px){
+      .codes{grid-template-columns:1fr;gap:26px}
+      .support-page p{max-width:19em;font-size:15px}
+      .qr{width:min(78%,250px)}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="assets/bird.webp" alt="">薄雾与轻烟</a>
+    <nav aria-label="诗刊导航"><a href="index.html">返回首页</a><a href="archive/index.html">历期诗刊</a><a href="index.html#submit">投稿须知</a></nav>
+  </header>
+  <main class="support-page">
+    <h1>支持办刊</h1>
+    <p>《薄雾与轻烟》永久免费发行。<br>支持完全自愿，与稿件录用无关。</p>
+    <div class="codes">
+      <figure>
+        <figcaption>支付宝</figcaption>
+        <a class="qr" href="alipay.jpg" aria-label="查看支付宝收款码原图"><img src="alipay.jpg" width="562" height="567" alt="支付宝收款码"></a>
+        <div class="options"><a href="alipay.jpg" aria-label="查看支付宝原图">查看原图</a><a href="alipay.jpg" download="alipay.jpg" aria-label="保存支付宝收款码">保存收款码</a></div>
+      </figure>
+      <figure>
+        <figcaption lang="en">Monzo</figcaption>
+        <a class="qr" href="monzo.jpg" aria-label="查看 Monzo 收款码原图"><img src="monzo.jpg" width="660" height="641" alt="Monzo 收款码"></a>
+        <div class="options"><a href="monzo.jpg" aria-label="查看 Monzo 原图">查看原图</a><a href="monzo.jpg" download="monzo.jpg" aria-label="保存 Monzo 收款码">保存收款码</a></div>
+      </figure>
+    </div>
+  </main>
+  <footer class="imprint"><span><img src="assets/editor.jpg" alt="">赛博编辑部</span><i>Mist &amp; Smoke</i><a href="index.html#submit">投稿须知</a></footer>
+</body>
+</html>

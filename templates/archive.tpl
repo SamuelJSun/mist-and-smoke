@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
  <title>历期诗刊 · 薄雾与轻烟</title>
- <meta name="description" content="从第〇期开始，翻阅《薄雾与轻烟》的每一期，下载和收藏电子刊。">
+ <meta name="description" content="《薄雾与轻烟》历期目录与 PDF 下载。">
  <link rel="icon" href="../assets/bird.webp">
  <link rel="stylesheet" href="../assets/type.css"><link rel="stylesheet" href="../assets/journal.css"><link rel="stylesheet" href="../assets/archive.css">
 </head>
@@ -16,6 +16,6 @@
  <div class="archive-title"><div><div class="english">The Archive</div><h1>历期诗刊</h1></div><p>共 @@count@@ 期</p></div>
  @@cards@@
 </main>
-<footer class="imprint"><span><img src="../assets/editor.jpg" alt="">@@editor@@</span><i>Mist &amp; Smoke</i><span>永久免费阅读</span></footer>
+<footer class="imprint"><span><img src="../assets/editor.jpg" alt="">@@editor@@</span><i>Mist &amp; Smoke</i><a href="../support.html">支持办刊</a></footer>
 </body>
 </html>

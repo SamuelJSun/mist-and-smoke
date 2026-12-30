@@ -170,3 +170,35 @@ a:hover{color:var(--red)}
  .views button.close{width:28px}
 }
 @media(max-height:720px) and (max-width:560px){.intro{font-size:16px;line-height:1.5}}
+
+/* 封面可省略刊期说明。 */
+.titlebox h1 + .openBook{margin-top:clamp(20px,4.4svh,46px)}
+.footer-links,.footer-links .support{display:flex;align-items:center;white-space:nowrap}
+.footer-links{gap:clamp(14px,2vw,32px)}
+.footer-links .support{min-height:45px;letter-spacing:.1em;font-size:.94rem}
+.footer-links .support:hover{color:#ffdcc3}
+.footer-links .support:after{content:"";height:1em;width:1px;background:currentColor;opacity:.55;margin-left:clamp(14px,2vw,32px)}
+.contact{border-block:1px solid var(--rule);padding:10px 0 17px;margin:0 0 20px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.contact span,.contact button{font:14px/2 var(--sans);letter-spacing:.05em}
+.contact button{min-height:36px;color:var(--red)}
+.contact a{grid-column:1/-1;justify-self:start;font:clamp(14px,4.15vw,19px)/1.55 Arial,Helvetica,sans-serif;letter-spacing:0;overflow-wrap:anywhere;max-width:100%;user-select:all}
+.contact a:hover,.note a{text-decoration:underline;text-underline-offset:4px}
+#notice p:last-child{margin:0}
+@media(max-width:800px){
+ .footer-links .support,.endbar .pdf{font-size:14px}
+}
+@media(max-width:570px){
+ .endbar .metaLabel,.endbar .meta i{display:none}
+ .endbar .meta .shorten{display:inline}
+ .footer-links{gap:10px}
+ .footer-links .support:after{margin-left:10px}
+}
+@media(max-width:360px){
+ .endbar .meta .shorten{display:none}
+ .endbar .meta,.endbar .pdf,.footer-links .support{font-size:13px}
+ .panel{padding:26px 18px}
+ .panel h2{margin-bottom:14px}
+ .contact{padding:5px 0 10px;margin-bottom:15px}
+ #notice p{font-size:15px;line-height:1.8;letter-spacing:.035em}
+ .contact a{font-size:14px;letter-spacing:-.01em}
+}

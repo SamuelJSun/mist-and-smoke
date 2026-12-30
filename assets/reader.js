@@ -8,9 +8,6 @@ const pages=pageInfo.map(p=>p.src), names=pageInfo.map(p=>p.name);
 const kinds=['短诗','单篇','组诗'];
 const textView=$('#textview'), textBtn=$('#textBtn');
 let textMode=false;
-for(const line of window.SUBMISSION||['投稿安排将另行公布。']){
- const p=document.createElement('p');p.textContent=line;$('#notice').append(p);
-}
 const two=matchMedia('(min-width:801px)');
 let page=2,paired=two.matches,indexing=false,kind=0,slide=null,canUndo=null;
 const number=n=>String(n).padStart(2,'0');

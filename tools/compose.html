@@ -106,7 +106,7 @@ code{font:14px Consolas,monospace;color:var(--red)}
       </div>
       <p class="tip" id="idNote">期号范围为 001 至 999，请使用尚未发行的编号。</p>
       <label>发行日期<input id="date" type="date" min="0001-01-01" max="9999-12-31" autocomplete="off"></label>
-      <label>首页导语<small class="count" id="introCount">0 / 22</small><input id="intro" placeholder="用一句话介绍本期" autocomplete="off"></label>
+      <label>本期说明（选填）<small class="count" id="introCount">0 / 22</small><input id="intro" placeholder="留空则不显示" autocomplete="off"></label>
       <div class="coverinfo">
         <label>封面摘句<small>选填</small><input id="quote" placeholder="保留诗行原来的空格" autocomplete="off" spellcheck="false"></label>
         <label>摘句出处<small>与摘句同时填写</small><input id="credit" placeholder="笔名《诗题》" autocomplete="off"></label>
@@ -164,7 +164,7 @@ function validate(issue){
   if(!/^(?!000)\d{3}$/.test(issue.id))return ['期号须为 001 至 999 的三位数字。','id'];
   if(!issue.label.trim()||count(issue.label)>8)return ['刊期名请填 1 至 8 个字。','label'];
   if(!validDate(issue.date))return ['请选择有效的发行日期。','date'];
-  if(!issue.intro.trim()||count(issue.intro)>22)return ['首页导语请填 1 至 22 字。','intro'];
+  if(count(issue.intro)>22)return ['本期说明最多 22 字。','intro'];
   if(issue.quote!==''||issue.credit!==''){
     if(!issue.quote.trim())return ['请补上摘句，或把摘句与出处同时清空。','quote'];
     if(!issue.credit.trim())return ['请补上摘句出处，或把摘句与出处同时清空。','credit'];

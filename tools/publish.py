@@ -39,7 +39,7 @@ def validate(raw):
                 for k in KEYS - {"poems"}), "刊期信息必须为单行文字。")
     require(re.fullmatch("[0-9]{3}", d["id"]), "期号须为三位数字。")
     require(0 < len(d["label"]) <= 8 and d["label"].strip(), "期名为 1 至 8 个字。")
-    require(0 < len(d["intro"]) <= 22 and d["intro"].strip(), "导语为 1 至 22 个字。")
+    require(len(d["intro"]) <= 22, "本期说明最多 22 字，可留空。")
     require(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", d["date"]), "请以 YYYY-MM-DD 填写日期。")
     dt.date.fromisoformat(d["date"])
     require(bool(d["quote"].strip()) == bool(d["credit"].strip()), "封面摘句和出处需一起填写或一起留空。")
@@ -82,16 +82,16 @@ def page_list(d, base):
     trial = d["id"] == "000"
     poems = d["poems"]
     toc = (len(poems) + 2) // 3
-    pages = [dict(name="封面", description="红船穿过薄雾，烟羽化成燕群。" + d["quote"])]
+    pages = [dict(name="封面", description="封面插图为红船和燕群。" + d["quote"])]
     for j in range(toc):
         target = list(range(2+toc+3*j, 2+toc+min(3*j+3, len(poems))))
         pages.append(dict(name="目录" + (f" {j+1}" if toc > 1 else ""),
-                          description="飞燕掠过水面，点击篇目跳到相应诗页。", links=target))
+                          description="选择篇目可跳到对应诗页。", links=target))
     for p in poems:
         caption = p["kind"] if trial else p["title"] + " · " + p["author"]
         detail = "空白" + p["kind"] + "版面。" if trial else p["text"]
         pages.append(dict(name=caption, description=detail, poem=p))
-    pages.append(dict(name="封底", description="夜航的红船。现代诗刊，永久免费发行。"))
+    pages.append(dict(name="封底", description="现代诗刊，永久免费发行。"))
     for i, info in enumerate(pages, 1):
         info["src"] = base + page_name(d["id"], i)
     return pages
@@ -105,8 +105,10 @@ def template(filename, **values):
 def labels(d):
     key = d["id"]
     no = f'{int(key):02d}'
+    intro = esc(d["intro"].strip())
     return dict(id=key, issue="第〇期" if key == "000" else f"第{no}期",
-                label=esc(d["label"]), number=no, intro=esc(d["intro"]))
+                label=esc(d["label"]), number=no, intro=intro,
+                introblock=f'<p class="intro">{intro}</p>' if intro else "")
 
 
 def reader(d, site, front=False):
@@ -116,7 +118,8 @@ def reader(d, site, front=False):
     manifest = body.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     trial = d["id"] == "000"
     return template("issue.tpl", **labels(d), root="" if front else "../../", base=base,
-                    manifest=manifest, editor=esc(site["editor"]),
+                    manifest=manifest, editor=esc(site["editor"]), email=esc(site["email"]),
+                    notice="\n".join(f'<p>{esc(line)}</p>' for line in site["submission"]),
                     read="翻阅试刊" if trial else "翻阅本期", qty="样刊" if trial else "本期")
 
 
@@ -136,9 +139,14 @@ def readme(entries, site):
     require(re.fullmatch(r"https://[A-Za-z0-9.-]+/(?:[A-Za-z0-9._~-]+/)*", root),
             "site.json 中须设置完整的 HTTPS 站点地址。")
     newest = entries[0]["id"]
-    buttons = (("读最新一期", ""), ("历期诗刊","archive/"), ("试排我的诗","#write"), ("投稿须知","#submit"))
+    buttons = (("读最新一期", ""), ("历期诗刊","archive/"), ("试排我的诗","#write"), ("投稿须知","#submit"), ("支持办刊","support.html"))
     links = '　·　'.join(f'<a href="{root}{url}"><strong>{text}</strong></a>' for text, url in buttons)
-    rows = [f'<p align="center">{links}</p>', '', '| 刊期 | 发行日期 | 阅读 | PDF |','|---|---|---|---|']
+    email = esc(site["email"])
+    rows = [f'<p align="center">投稿邮箱　<a href="mailto:{email}">{email}</a></p>', '',
+            f'<p align="center">{links}</p>', '', '## 投稿须知', '']
+    for line in site["submission"]:
+        rows.extend((f'<p>{esc(line)}</p>', ''))
+    rows.extend(['## 历期诗刊', '', '| 刊期 | 发行日期 | 阅读 | PDF |','|---|---|---|---|'])
     for d in entries:
         key = d["id"]
         name = labels(d)["issue"] + " · " + esc(d["label"]).replace("|", "&#124;")
@@ -152,6 +160,12 @@ def readme(entries, site):
 
 def generated(issues):
     site = load_json(ROOT / "site.json")
+    require(isinstance(site.get("email"), str) and
+            re.fullmatch(r"[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", site["email"]),
+            "请在 site.json 中填写有效的投稿邮箱。")
+    require(isinstance(site.get("submission"), list) and site["submission"] and
+            all(isinstance(line, str) and line.strip() and "\n" not in line and "\r" not in line
+                for line in site["submission"]), "请检查 site.json 中的投稿须知。")
     entries = [issues[k] for k in sorted(issues, reverse=True)]
     files = {"index.html":reader(entries[0], site, True),
              "archive/index.html":template("archive.tpl", count=len(issues), editor=esc(site["editor"]),
@@ -181,6 +195,13 @@ def check(issues):
         check_media(ARCHIVE / key, d)
     for asset in 'reader.js submission.js journal.css archive.css type.css mark.svg wide.webp ferry.webp bird.webp pier.js editor.jpg'.split():
         require((ROOT/'assets'/asset).is_file(), '缺少素材 '+asset)
+    support = (ROOT / "support.html").read_text(encoding="utf-8")
+    readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for image in ("alipay.jpg", "monzo.jpg"):
+        with (ROOT / image).open("rb") as f:
+            require(f.read(3) == b"\xff\xd8\xff", f"收款码图片无效 {image}")
+        require(f'src="{image}"' in support and f'src="./{image}"' in readme_text,
+                f"请检查支持办刊页及 README 中的 {image} 引用。")
     print(f"检查通过，共 {len(issues)} 期，首页为 {max(issues)}。")
 
 
