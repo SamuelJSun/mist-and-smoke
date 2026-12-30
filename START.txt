@@ -1,0 +1,18 @@
+薄雾与轻烟　·　赛博编辑部
+
+第一次使用
+解压整个项目，双击 index.html 查看网站。README.md 是给读者看的，GUIDE.md 是编辑手册。
+
+上传 GitHub
+建议仓库名 mist-and-smoke。上传当前层全部文件和文件夹，包括 assets、archive、tools 和 templates。
+不要上传 ZIP，也不要让 index.html 在仓库里多套一层目录。
+进入 Settings → Pages，选择 Deploy from a branch → main → / (root)，点击 Save。
+
+下一期
+1. 双击 tools 里的 compose.html，录稿后点“保存本期”。请把 JSON 文件放到项目外。
+2. 将 JSON 文件拖到 proof.cmd 上看校样，先和作者核对。
+3. 确认后拖到 publish.cmd 上。工具会更新本地项目，生成 ZIP 放在项目旁边。
+4. 解压新的 ZIP，将其中的内容合并上传到同一仓库。旧刊保留，无须重设 Pages。
+
+首次上线无须安装任何软件。自行出刊需要 Python 3.10+，首次排版需联网安装依赖。
+出刊前以最新完整项目为基础，先备份。更多操作见 GUIDE.md。

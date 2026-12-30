@@ -1,0 +1,38 @@
+body{background:#faf6ec;display:flex;min-height:100vh;flex-direction:column}
+.topbar{position:static;margin:0 var(--pad)}
+.topbar nav>a{display:flex;align-items:center;min-height:44px}
+.collection{margin:clamp(48px,7vh,110px) auto;width:min(90vw,970px);flex:1}
+.archive-title,.imprint,.issue-info,article nav{display:flex;align-items:center}
+.archive-title{align-items:end;justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:22px}
+.archive-title p{letter-spacing:.14em;margin:0 2px 2px;font-size:.96rem}
+.english,.issue-info em,.imprint i{font:italic 22px Georgia,'Times New Roman',serif;color:var(--red)}
+h1{font-size:clamp(28px,3.1vw,45px);width:auto;margin:9px 0 0;line-height:1.35;letter-spacing:.18em}
+article{padding:clamp(32px,5vw,60px) 1.5%;display:grid;grid-template-columns:32% 1fr;gap:10%;align-items:center;border-bottom:1px solid var(--rule)}
+.jacket img{display:block;width:100%;height:auto;box-shadow:0 15px 28px #26303126,0 2px 3px #24323322}
+.jacket:hover{transform:translateY(-3px)}
+.issue-info{color:#596069;font:16px Georgia,serif;letter-spacing:.085em;gap:20px}
+.issue-info span{font:14px var(--serif)}
+article h2{margin:19px 0 14px;font-weight:500;font-size:clamp(26px,3vw,38px);letter-spacing:.15em;overflow-wrap:anywhere}
+article p{font-size:clamp(16px,1.5vw,19px);line-height:1.9;letter-spacing:.09em;margin:0 0 19px;overflow-wrap:anywhere}
+.poem-list{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:.95rem;line-height:1.6}
+.poem-list a{border-bottom:1px solid var(--rule);padding-bottom:3px;overflow-wrap:anywhere}
+.poem-list small{font-family:Georgia,serif;color:var(--red);margin-right:.6em;font-size:1rem}
+article nav{gap:26px;flex-wrap:wrap;margin-top:33px}
+article nav .action{min-height:44px;padding-inline:22px;font-size:.96rem}
+.download{white-space:nowrap;font-size:.96rem}
+.imprint{margin:0 var(--pad);height:102px;border-top:1px solid var(--rule);justify-content:space-between;font-size:14px;letter-spacing:.1em}
+.imprint span{display:flex;align-items:center;gap:10px}.imprint img{width:34px;height:34px;border-radius:50%}
+.imprint i{font-size:18px}
+@media(max-width:700px){
+ .topbar nav>a:not(:first-child),.imprint i{display:none}
+ .topbar nav{font-size:.93rem}
+ .collection{width:84%;margin-block:30px}
+ .archive-title{padding-bottom:15px}
+ article{display:block;padding:35px 0}
+ .jacket{display:block;width:min(70%,245px);margin:0 auto 31px}
+ .issue-info{gap:14px;font-size:15px}
+ .issue-info em{font-size:20px}
+ article nav{gap:18px}
+ article h2{margin:14px 0 9px}
+ .imprint{height:82px;font-size:13px}
+}

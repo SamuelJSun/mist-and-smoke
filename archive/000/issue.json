@@ -1,0 +1,13 @@
+{
+  "id": "000",
+  "label": "试刊号",
+  "date": "2026-12-29",
+  "intro": "这本诗刊，还没有一首诗。",
+  "quote": "",
+  "credit": "",
+  "poems": [
+    { "kind": "短诗", "title": "", "author": "", "text": "" },
+    { "kind": "单篇", "title": "", "author": "", "text": "" },
+    { "kind": "组诗", "title": "", "author": "", "text": "" }
+  ]
+}
